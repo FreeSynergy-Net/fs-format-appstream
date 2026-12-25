@@ -22,6 +22,10 @@ Open items for this repo (a library). Done = tick the line in the same commit th
 - [ ] Revisit when appstream 0.3 is on crates.io: check whether the reader behind the port can move to that crate.
 - [x] Build the AppStream collection XML writer in fs-format-appstream with quick-xml and head-only reads, and prove byte-stable output. · CLOSED 25.12. for the writer part (see the writer card above); the head-only read stays open in its own card.
 
+- [ ] 26.12. Writer: limit the description markup check to the AppStream description elements (`p`, `ul`, `ol`, `li`, `em`, `code`), with no processing instructions and no comments. Today the writer accepts any well-formed fragment (one fragment, no DTD) as the description markup; the reader keeps the same fragment, so the change needs one rule in one place and a refusal row for each other element, a comment and a processing instruction, on the write side first and then on the read side so both agree.
+- [ ] 26.12. Writer: the read-back check uses the untrusted read limits (96 MiB, 4M nodes, foreign depth 16). If a real catalog ever exceeds them, the writer gets its own named limits as data; it never uses the `unlimited` reader or feature.
+- [ ] 26.12. Writer: `Collection::errors` and `Component::warnings` are not written (a collection with errors is refused); decide with the first consumer whether a catalog builder needs a way to drop broken components before writing.
+
 ## Pilot of the format wave (c16, 24.12.2026)
 - [ ] Collection catalog media type: shared-mime-info (checked 24.12.) has NO type for the AppStream collection catalog (only `application/x-freedesktop-appstream-component` for metainfo, now in `data/format.toml`, and `-releases`); decide with the owner of the format directory whether the collection node claims plain `application/xml` or gets its own name, then add it (one place).
 - [ ] The family `catalog` and the shape `software-offer` in the same file are placeholders: the families are owned by the format directory, the shape is the software offer of `fs-kernel-catalogs`; confirm both names with the owner of the directory.
