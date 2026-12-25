@@ -1,0 +1,36 @@
+# Open work – fs-format-appstream
+
+Open items for this repo (a library). Done = tick the line in the same commit that does the work.
+
+- [x] 21.12. reader delivers everything AppStream carries (developer, categories, keywords, launchables, bundles, all provides, content rating, languages, description blocks, all icon and image kinds, foreign part for unknown elements), limits as data (IC-0b of CUT-installer-catalog.md); 0.1.1 on branch `unreviewed/ic-0b`, review row and tag open
+- [ ] 21.12. writer for AppStream collection XML (no crate both reads and writes it): write with quick-xml, prove byte-stable output (FEATURES-OFFEN.md:736)
+- [ ] 21.12. Library has no writer and no head-only read · the exchange write returns NotWritable, byte-stable write waits for a later step; a head-only read needs a new XML dependency (quick-xml) to find the root tag, to be dropped when the library gets a head-only read
+- [ ] 21.12. Check again when appstream 0.3 is on crates.io: does the reader behind the port read metainfo through the crate · proposed repo: fs-format-appstream (not in the repo list)
+- [x] 21.12. Library fs-format-appstream review items · CLOSED 24.12.: the surviving mutants of location, timestamp, release description and the artifact attributes were closed by `tests/releases.rs`, and those of `supports` and the image kind, width and height by `tests/shapes.rs` (`supports_and_image_fields_are_kept_as_written`). The decision on unknown elements: they are KEPT whole (`foreign`) below the component, a release, an artifact and a screenshot alike, and named in `warnings` below `max_foreign_depth`; an unknown child of `<artifact>` used to be dropped without a word and is kept now (`Artifact::foreign`, test `an_unknown_element_is_kept_below_release_artifact_and_screenshot`). No mutation tool is installed here, so the closing is by hand-written tests per field, not by a mutation run.
+- [x] 21.12. Library fs-format-appstream: flat_text without roxmltree binding, and reader() factory instead of adapter name · CLOSED 24.12. as outdated, with the reason: the public API names no parser. `flat_text(&str) -> String` takes and gives plain text (roxmltree is used inside only, `src/text.rs`), and the two readers are named for what they do (`UnlimitedMetainfo`, `LimitedMetainfo`, no `Roxmltree` in any public name since the birth commit). Consumers hold the trait `Metainfo`, so the day the reader moves to the crate `appstream` it is an exchange of the adapter and no consumer changes (the 0.3 card above watches that). A `reader()` factory would add a second way in beside the trait and was not built.
+
+## Cards from the old central list (audit 23.12.2026; triage by the owner)
+
+### Programs (6)
+- [ ] Fix the review points of fs-format-appstream v0.1.0: surviving mutants, unknown elements, homepage links to the new org, ADR name.
+
+### Scaffold and blueprint (2)
+- [ ] Owner step: publish fs-format-appstream to crates.io after checking its README and Cargo metadata, using the copy block prepared for you.
+- [ ] Add edge-case comparison tests against appstreamcli as a test-only reference; keep C out of the crate and report a missing tool to the owner.
+- [ ] Check the three appstream patches (custom, service, relations) against upstream master without pushing; the owner decides on sending.
+- [ ] Owner step: send the appstream patches in order (custom, service, relations), each only after the previous one is answered or merged.
+- [ ] Revisit when appstream 0.3 is on crates.io: check whether the reader behind the port can move to that crate.
+- [ ] Build the AppStream collection XML writer in fs-format-appstream with quick-xml and head-only reads, and prove byte-stable output.
+
+## Pilot of the format wave (c16, 24.12.2026)
+- [ ] Collection catalog media type: shared-mime-info (checked 24.12.) has NO type for the AppStream collection catalog (only `application/x-freedesktop-appstream-component` for metainfo, now in `data/format.toml`, and `-releases`); decide with the owner of the format directory whether the collection node claims plain `application/xml` or gets its own name, then add it (one place).
+- [ ] The family `catalog` and the shape `software-offer` in the same file are placeholders: the families are owned by the format directory, the shape is the software offer of `fs-kernel-catalogs`; confirm both names with the owner of the directory.
+- [ ] Fold in the two other AppStream readers (measured on current main): (1) fs-catalog-appstream `claims.rs` (main 6eeec35, 47 lines) reads only the root element out of the first 8 KiB: `fs-serial` and `fs-expires` must parse as numbers, a missing serial is refused; this crate lacks those root attributes and a head-only read (the one reader parses whole files). (2) the starter's `manifest_xml.rs` (origin/main 0aac542, 242 lines) is a frontend-addon policy: `fs:*` custom values, file name = `<id>.metainfo.xml`, `<extends>`, `<requires compare="ge">`, starter code `manifest-invalid`; most of it is not generic, so only the generic parts (custom values, extends/requires reading) come here, the policy stays in the starter, which drops its XML reader after the first release (touch point T6). The adapter fs-catalog-appstream stays.
+- [ ] Standing card (kernel wave): does this crate still mix concerns, split/merge/redesign? Evidence 24.12.: src 2,000 lines in 14 files, one concern (reading AppStream XML into typed data plus the port `Metainfo` and the limits), 0 dependents yet (consumers: fs-catalog-appstream, the starter). No split now.
+- [ ] `Format` trait impl (read bytes into a kind): waits for the trait move (T1) and the kind `software-offer` as data; the reader here is the core.
+- [ ] Release rows still owed: the signer fact, the per-crate CI, and a pair-2 row on the birth commit.
+- [ ] (review must) `fs-kernel-formats = "0.8"` and `fs-kernel-types` build only with the local patch of the kernel wave. The LAND head names the version it really builds against (0.9 once the 0.10.0 wave is indexed), with the lock from the registry and no patch.
+- [x] Both workflow pins and the callers (check, windows, release, semver) are on the one tool sha of the pin round 2ff17c21adf354ac23662e4b6a489804379263de (25.12.); `.fs/release.toml` asks check and windows.
+- [ ] 25.12. Licence of the test excerpts (`crates/fs-format-appstream/tests/data/flathub-3.xml`, `fedora-3.xml`): the files state no metadata licence; read the licence statement of the two catalogs and name it in `tests/data/README.md`, or replace the excerpts by files written for this crate, before the first release.
+- [ ] 25.12. P6 consumer row: a consumer test that fetched input never reaches the unlimited path (the first consumer of this crate does not exist yet; the row lives with it): the consumer reads fetched catalogs only through `LimitedMetainfo`, and its manifest does not switch on the Cargo feature `unlimited` (features unite across a build, so a library never switches it on).
+- [ ] 25.12. Peak memory of a read at the limits: measured once on the Flathub catalog (51.6 MiB, release build): about 344 MiB resident (6.7 times the text); not measured AT the limits (96 MiB / 4 million nodes): build a synthetic text of that size and measure, then write the number in the limits doc and the README (the claim 'small machine' is removed).

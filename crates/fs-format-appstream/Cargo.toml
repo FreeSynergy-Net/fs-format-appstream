@@ -1,0 +1,25 @@
+[package]
+name = "fs-format-appstream"
+description = "FreeSynergy: AppStream XML read into typed data (collection and single metainfo) behind the port `Metainfo`"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+publish = ["freesynergy"]
+keywords = ["appstream", "metainfo", "catalog", "xml"]
+categories = ["parser-implementations"]
+
+[dependencies]
+roxmltree = "0.21"
+fs-kernel-formats = { version = "0.9", registry = "freesynergy" }
+fs-kernel-types = { version = "0.2.6", registry = "freesynergy" }
+serde = { version = "1", features = ["derive"] }
+toml = { version = "1", default-features = false, features = ["parse", "serde"] }
+
+[features]
+# The reader without a byte or node limit (`UnlimitedMetainfo`, `ReadLimits::unlimited`): off by default; only for text that is already bounded.
+# Cargo features UNITE across one build: if any crate of the build switches `unlimited` on, it is on for every user of this crate in
+# that build. So no library may switch it on; only a program that reads its own, already bounded text.
+unlimited = []

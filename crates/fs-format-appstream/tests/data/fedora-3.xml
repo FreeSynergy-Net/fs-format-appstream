@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<components origin="fedora" version="0.8">
+<component type="desktop">
+<id>atomorun.desktop</id>
+<pkgname>atomorun</pkgname>
+<name>Atomorun</name>
+<summary>Jump and Run game</summary>
+<description><p>Atomorun is a OpenGL Jump and Run game where you have to flee an exploding nuclear bomb.</p><p>Atomorun X-Mas Edition comes with a very beatiful christmas-story, especially families will enjoy it:</p><p>Atomio was just walking around somewhere in the alpine region, when santa crashed with his nuclear driven sleigh. Now Atomio has to run, because he doesn't want to be contaminated.</p></description>
+<icon type="cached" height="64" width="64">atomorun.png</icon>
+<icon type="cached" height="128" width="128">atomorun.png</icon>
+<categories>
+<category>ActionGame</category>
+<category>ArcadeGame</category>
+<category>Game</category>
+</categories>
+<keywords>
+<keyword>Arcade</keyword>
+<keyword>Game</keyword>
+<keyword>Retro</keyword>
+<keyword>Scroller</keyword>
+</keywords>
+<kudos>
+<kudo>HiDpiIcon</kudo>
+</kudos>
+<project_license>GPL-2.0+</project_license>
+<url type="homepage">http://atomorun.whosme.de/</url>
+<screenshots>
+<screenshot type="default">
+<image type="source">http://atomorun.whosme.de/pix/game_shot_1.1_pre2.jpg</image>
+<image type="thumbnail" height="351" width="624">http://dl.fedoraproject.org/pub/alt/screenshots/f45/624x351/atomorun-f7f619654197dfca5e49a31dcefb1a62.png</image>
+<image type="thumbnail" height="63" width="112">http://dl.fedoraproject.org/pub/alt/screenshots/f45/112x63/atomorun-f7f619654197dfca5e49a31dcefb1a62.png</image>
+<image type="thumbnail" height="126" width="224">http://dl.fedoraproject.org/pub/alt/screenshots/f45/224x126/atomorun-f7f619654197dfca5e49a31dcefb1a62.png</image>
+<image type="thumbnail" height="423" width="752">http://dl.fedoraproject.org/pub/alt/screenshots/f45/752x423/atomorun-f7f619654197dfca5e49a31dcefb1a62.png</image>
+</screenshot>
+<screenshot>
+<image type="source">http://atomorun.whosme.de/pix/game_shot_1.0.jpg</image>
+<image type="thumbnail" height="351" width="624">http://dl.fedoraproject.org/pub/alt/screenshots/f45/624x351/atomorun-8222acaa16b5b74ae653c98e923c8bdb.png</image>
+<image type="thumbnail" height="63" width="112">http://dl.fedoraproject.org/pub/alt/screenshots/f45/112x63/atomorun-8222acaa16b5b74ae653c98e923c8bdb.png</image>
+<image type="thumbnail" height="126" width="224">http://dl.fedoraproject.org/pub/alt/screenshots/f45/224x126/atomorun-8222acaa16b5b74ae653c98e923c8bdb.png</image>
+<image type="thumbnail" height="423" width="752">http://dl.fedoraproject.org/pub/alt/screenshots/f45/752x423/atomorun-8222acaa16b5b74ae653c98e923c8bdb.png</image>
+</screenshot>
+</screenshots>
+<content_rating type="oars-1.1">
+<content_attribute id="violence-cartoon">mild</content_attribute>
+</content_rating>
+<releases>
+<release timestamp="1071878400" version="1.1">
+<description><p>Version 1.1_pre2 X-Mas Edition released!</p></description>
+</release>
+</releases>
+<launchable type="desktop-id">atomorun.desktop</launchable>
+</component>
+<component type="desktop">
+<id>bluefish.desktop</id>
+<pkgname>bluefish-shared-data</pkgname>
+<source_pkgname>bluefish</source_pkgname>
+<name>Bluefish</name>
+<summary>Code and text editor with many web and software development extras</summary>
+<description><p>Bluefish is a powerful editor targeted towards programmers and web developers, with many options to write code, scripts and websites. Bluefish supports many programming and markup languages and has many features, but is still a very fast and lightweight application.</p><p>&lt;em&gt;Note that the flatpak version of Bluefish does not integrate well with other tools on your system due to flatpak security restrictions.&lt;/em&gt;</p><p>A selection of the features:</p><ul><li>Well done syntax highlighting which for example supports languages inside languages (e.g. Javascript inside HTML inside PHP)</li><li>All kind of powerful editor features like auto indenting and auto completion for many functions and libraries in many programming languages</li><li>Project support</li><li>Support for remote files over ftp, sftp, webdav, etc</li><li>Powerful multi-file and regex capable search and replace engine</li><li>Customizable integration of external programs such as pylint, make, etc</li><li>Snippets plugin to automate often used code</li><li>Code-aware in-line spell checking</li><li>Zencoding or Emmet support</li><li>Bookmarks</li></ul><p>If you are an occasional coder who is in need for a simple to learn editor, or a heavy coder who dislikes heavy IDE's like eclipse or netbeans, Bluefish is your editor of choice!</p></description>
+<icon type="cached" height="64" width="64">bluefish.png</icon>
+<icon type="cached" height="128" width="128">bluefish.png</icon>
+<categories>
+<category>Development</category>
+<category>IDE</category>
+<category>TextEditor</category>
+<category>Utility</category>
+<category>WebDevelopment</category>
+</categories>
+<keywords>
+<keyword>IDE</keyword>
+<keyword>code</keyword>
+<keyword>development</keyword>
+<keyword>editor</keyword>
+<keyword>html</keyword>
+<keyword>php</keyword>
+<keyword>programming</keyword>
+<keyword>python</keyword>
+<keyword>web</keyword>
+</keywords>
+<kudos>
+<kudo>HiDpiIcon</kudo>
+<kudo>HiDpiIcon</kudo>
+<kudo>ModernToolkit</kudo>
+<kudo>ModernToolkit</kudo>
+</kudos>
+<mimetypes>
+<mimetype>application/x-bluefish-project</mimetype>
+<mimetype>application/x-cgi</mimetype>
+<mimetype>application/x-javascript</mimetype>
+<mimetype>application/x-perl</mimetype>
+<mimetype>application/x-php</mimetype>
+<mimetype>application/x-python</mimetype>
+<mimetype>application/xhtml+xml</mimetype>
+<mimetype>text/css</mimetype>
+<mimetype>text/html</mimetype>
+<mimetype>text/javascript</mimetype>
+<mimetype>text/mathml</mimetype>
+<mimetype>text/x-chdr</mimetype>
+<mimetype>text/x-csrc</mimetype>
+<mimetype>text/x-dtd</mimetype>
+<mimetype>text/x-java</mimetype>
+<mimetype>text/x-javascript</mimetype>
+<mimetype>text/x-perl</mimetype>
+<mimetype>text/x-php</mimetype>
+<mimetype>text/x-python</mimetype>
+<mimetype>text/x-sql</mimetype>
+<mimetype>text/xml</mimetype>
+</mimetypes>
+<project_license>GPL-2.0-or-later</project_license>
+<url type="homepage">https://bluefish.openoffice.nl/</url>
+<screenshots>
+<screenshot type="default">
+<image type="source">https://bluefish.openoffice.nl/images/bluefish-appdata-screenshot.png</image>
+<image type="thumbnail" height="351" width="624">http://dl.fedoraproject.org/pub/alt/screenshots/f45/624x351/bluefish-72c2b35a6fc30e6e8e3719889959c96e.png</image>
+<image type="thumbnail" height="702" width="1248">http://dl.fedoraproject.org/pub/alt/screenshots/f45/1248x702/bluefish-72c2b35a6fc30e6e8e3719889959c96e.png</image>
+<image type="thumbnail" height="63" width="112">http://dl.fedoraproject.org/pub/alt/screenshots/f45/112x63/bluefish-72c2b35a6fc30e6e8e3719889959c96e.png</image>
+<image type="thumbnail" height="126" width="224">http://dl.fedoraproject.org/pub/alt/screenshots/f45/224x126/bluefish-72c2b35a6fc30e6e8e3719889959c96e.png</image>
+<image type="thumbnail" height="423" width="752">http://dl.fedoraproject.org/pub/alt/screenshots/f45/752x423/bluefish-72c2b35a6fc30e6e8e3719889959c96e.png</image>
+</screenshot>
+</screenshots>
+<content_rating type="oars-1.0"/>
+<releases>
+<release type="stable" timestamp="1784246400" version="2.4.2"/>
+<release type="stable" timestamp="1775174400" version="2.4.1"/>
+<release type="stable" timestamp="1769817600" version="2.4.0"/>
+<release type="stable" timestamp="1763683200" version="2.2.19"/>
+<release type="stable" timestamp="1761782400" version="2.2.18"/>
+<release type="stable" timestamp="1743292800" version="2.2.17"/>
+<release type="stable" timestamp="1725062400" version="2.2.16"/>
+<release type="stable" timestamp="1710633600" version="2.2.15"/>
+<release type="stable" timestamp="1685664000" version="2.2.14"/>
+<release type="stable" timestamp="1672704000" version="2.2.13"/>
+<release type="stable" timestamp="1604534400" version="2.2.12"/>
+<release type="stable" timestamp="1579824000" version="2.2.11"/>
+<release type="stable" timestamp="1548547200" version="2.2.10"/>
+</releases>
+<launchable type="desktop-id">bluefish.desktop</launchable>
+<languages>
+<lang percentage="96">ar</lang>
+<lang percentage="90">ca</lang>
+<lang percentage="92">cs</lang>
+<lang percentage="93">da</lang>
+<lang percentage="100">de</lang>
+<lang percentage="100">el</lang>
+<lang percentage="74">en</lang>
+<lang percentage="93">es</lang>
+<lang percentage="78">eu</lang>
+<lang percentage="88">fa</lang>
+<lang percentage="100">fr</lang>
+<lang percentage="83">gl</lang>
+<lang percentage="93">hu</lang>
+<lang percentage="99">it</lang>
+<lang percentage="99">ja</lang>
+<lang percentage="58">ko</lang>
+<lang percentage="99">nb</lang>
+<lang percentage="99">nl</lang>
+<lang percentage="93">nn</lang>
+<lang percentage="99">pl</lang>
+<lang percentage="96">pt</lang>
+<lang percentage="96">pt_BR</lang>
+<lang percentage="100">ru</lang>
+<lang percentage="26">sk</lang>
+<lang percentage="100">sv</lang>
+<lang percentage="97">ta</lang>
+<lang percentage="100">tr</lang>
+<lang percentage="100">uk</lang>
+<lang percentage="96">zh_CN</lang>
+</languages>
+</component>
+<component type="desktop">
+<id>com.arminstraub.krop</id>
+<pkgname>krop</pkgname>
+<name>krop</name>
+<summary>Crop PDF files</summary>
+<description><p>krop is a simple graphical tool to crop the pages of PDF files. It is written in Python and relies on PyQt and PyMuPDF (or a suitable subset of pypdf/pikepdf/python-poppler-qt) for its functionality. A unique feature of krop is its ability to automatically split pages into subpages to fit the limited screen size of devices such as eReaders. This is particularly useful, if your eReader does not support convenient scrolling.</p></description>
+<icon type="cached" height="64" width="64">com.arminstraub.krop.png</icon>
+<icon type="cached" height="128" width="128">com.arminstraub.krop.png</icon>
+<categories>
+<category>Utility</category>
+</categories>
+<keywords>
+<keyword>crop</keyword>
+<keyword>ereader</keyword>
+<keyword>pdf</keyword>
+<keyword>rotate</keyword>
+</keywords>
+<kudos>
+<kudo>HiDpiIcon</kudo>
+</kudos>
+<mimetypes>
+<mimetype>application/pdf</mimetype>
+</mimetypes>
+<project_license>GPL-3.0+</project_license>
+<url type="bugtracker">https://github.com/arminstraub/krop/issues</url>
+<url type="homepage">https://arminstraub.com/software/krop</url>
+<screenshots>
+<screenshot type="default">
+<image type="source">https://arminstraub.com/images/krop/screenshot-appdata.png</image>
+<image type="thumbnail" height="351" width="624">http://dl.fedoraproject.org/pub/alt/screenshots/f45/624x351/com.arminstraub.krop-3c45b4fcd170bef0b81c0fa9af77aff6.png</image>
+<image type="thumbnail" height="63" width="112">http://dl.fedoraproject.org/pub/alt/screenshots/f45/112x63/com.arminstraub.krop-3c45b4fcd170bef0b81c0fa9af77aff6.png</image>
+<image type="thumbnail" height="126" width="224">http://dl.fedoraproject.org/pub/alt/screenshots/f45/224x126/com.arminstraub.krop-3c45b4fcd170bef0b81c0fa9af77aff6.png</image>
+<image type="thumbnail" height="423" width="752">http://dl.fedoraproject.org/pub/alt/screenshots/f45/752x423/com.arminstraub.krop-3c45b4fcd170bef0b81c0fa9af77aff6.png</image>
+</screenshot>
+</screenshots>
+<content_rating type="oars-1.1"/>
+<releases>
+<release timestamp="1781611200" version="0.7.0"/>
+<release timestamp="1721304000" version="0.5.1"/>
+<release timestamp="1591660800" version="0.6.0"/>
+</releases>
+<launchable type="desktop-id">com.arminstraub.krop.desktop</launchable>
+</component>
+</components>

@@ -1,0 +1,24 @@
+# The declaration of the format AppStream, as DATA shipped with this package (decision f10 of the format wave: the truth of a format node is the
+# declaration in the format's own signed package; `spec()` reads this file; the catalog listing of the format is a copy that must equal it at install).
+# Every value below is a CLAIM of this package: the directory owns the families, and a release row checks the media types against shared-mime-info.
+
+[format]
+key = "fs-format-appstream"
+# The families of the format graph this format hangs under; the directory owns them, a format never creates one.
+families = ["catalog"]
+# The single metainfo file: the name is the one of shared-mime-info (checked 24.12. against /usr/share/mime/packages/freedesktop.org.xml, globs *.metainfo.xml and *.appdata.xml).
+# shared-mime-info has NO type for the collection catalog (distribution catalogs are plain application/xml); the collection name stays a card in CHECKLIST.md.
+media_types = ["application/x-freedesktop-appstream-component"]
+endings = ["xml"]
+reads = true
+writes = false
+# The kind this format fills: the software offer of the catalogs (the mapping to offers stays with the package module).
+shapes = ["software-offer"]
+standard = "AppStream (freedesktop.org collection metadata)"
+open = "open-specification"
+open_reason = "A free specification at freedesktop.org that the catalogs of the distributions follow."
+loses = [
+  "Checksums and signatures are read as text and never verified here.",
+  "Comments and processing instructions are not kept.",
+  "The inner structure of a description beyond paragraphs and lists is flattened to text.",
+]
