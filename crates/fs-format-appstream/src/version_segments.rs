@@ -1,4 +1,4 @@
-//! The segment loop of the version order: a port of the libalpm/rpm loop with the AppStream changes described in `version_order`.
+//! The segment loop of the version order: a port of the libalpm/rpm loop with the `AppStream` changes described in `version_order`.
 //!
 //! Pattern: Strategy – the one comparison of two runs of segments (epoch, version, release), used by `VersionOrder`.
 
@@ -33,7 +33,11 @@ fn ordering(less: bool) -> Ordering {
     }
 }
 
-/// One run of segments, the part of the order that is a port of the libalpm/rpm loop with the AppStream changes (see the module text).
+/// One run of segments, the part of the order that is a port of the libalpm/rpm loop with the `AppStream` changes (see the module text).
+#[allow(
+    clippy::many_single_char_names,
+    reason = "a port of the classic libalpm/rpm loop: the names a, b, i, j, x, y stay as in that loop so the two can be compared line by line"
+)]
 pub(crate) fn segments(a: &[u8], b: &[u8]) -> Ordering {
     if a == b {
         return Ordering::Equal;
@@ -114,7 +118,6 @@ pub(crate) fn segments(a: &[u8], b: &[u8]) -> Ordering {
     }
     let (rest_a, rest_b) = (rest(a, i), rest(b, j));
     match (rest_a.first(), rest_b.first()) {
-        (None, None) => Ordering::Equal,
         (None, Some(&c)) => {
             if c == b'~' {
                 Ordering::Greater
@@ -129,6 +132,6 @@ pub(crate) fn segments(a: &[u8], b: &[u8]) -> Ordering {
                 Ordering::Greater
             }
         }
-        (Some(_), Some(_)) => Ordering::Equal,
+        (None, None) | (Some(_), Some(_)) => Ordering::Equal,
     }
 }

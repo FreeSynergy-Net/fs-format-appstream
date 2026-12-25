@@ -48,6 +48,10 @@ impl std::error::Error for LimitAboveCeiling {}
 /// ```
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 #[non_exhaustive]
+#[allow(
+    clippy::struct_field_names,
+    reason = "the field names are the names of the getters and of the documented limits (max_bytes, max_nodes, max_foreign_depth)"
+)]
 pub struct ReadLimits {
     /// The most bytes of XML text accepted; `None` = no limit (only from the feature-gated `unlimited`).
     pub(crate) max_bytes: Option<usize>,

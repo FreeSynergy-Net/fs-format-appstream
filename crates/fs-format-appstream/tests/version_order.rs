@@ -1,7 +1,8 @@
-//! The order of AppStream versions equals the order of `appstreamcli vercmp` (libappstream 1.1.3) on every pair of the table, which that
+//! The order of `AppStream` versions equals the order of `appstreamcli vercmp` (libappstream 1.1.3) on every pair of the table, which that
 //! tool wrote (`tests/data/version-order.tsv`); and the order is a total order (antisymmetric, transitive) on the versions of the table.
 
 use std::cmp::Ordering;
+use std::fmt::Write;
 
 use fs_format_appstream::{VersionOrder, VersionOrderError};
 
@@ -151,7 +152,7 @@ fn random_version(rng: &mut Rng) -> String {
     const SEGMENT: &[u8] = b"0123456789abcAB";
     let mut text = String::new();
     if rng.pick(4) == 0 {
-        text.push_str(&format!("{}:", rng.pick(3)));
+        write!(text, "{}:", rng.pick(3)).expect("writing to a String cannot fail");
     }
     let mut dash = false;
     for k in 0..=rng.pick(4) {

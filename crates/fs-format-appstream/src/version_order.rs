@@ -1,4 +1,4 @@
-//! `VersionOrder`: the total order of AppStream release versions (`as_vercmp` of libappstream), not the order of rpm.
+//! `VersionOrder`: the total order of `AppStream` release versions (`as_vercmp` of libappstream), not the order of rpm.
 //!
 //! Pattern: Value object – a version text that is checked once and then compared; `Ord` is the order of `appstreamcli vercmp`.
 //!
@@ -47,7 +47,7 @@ impl fmt::Display for VersionOrderError {
 
 impl std::error::Error for VersionOrderError {}
 
-/// A checked AppStream version, ordered as `appstreamcli vercmp` orders it.
+/// A checked `AppStream` version, ordered as `appstreamcli vercmp` orders it.
 ///
 /// Equality is "neither is older": `1.0` equals `1.00` (leading zeros) though the texts differ. There is no `Hash` for that reason.
 #[derive(Clone, Debug)]
