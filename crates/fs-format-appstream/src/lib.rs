@@ -23,6 +23,16 @@
 //! What cannot be read is reported, not hidden: a component without `<id>` is listed in `Collection::errors`; a release
 //! without `version`, a number that is not a number and a `<value>` without `key` are named in `Component::warnings`.
 //!
+//! # What is written
+//! [`write_collection`] and [`write_component`] write the typed data back as `AppStream` XML (a collection file and a single
+//! metainfo file), byte-stable: the same data always gives the same bytes (fixed element and attribute order, fixed escaping,
+//! XML declaration, two blanks per level, `\n` line breaks, a closing `\n`). Everything the reader delivers above is written,
+//! `Component::foreign` included. Each component is read back with the bounded reader after writing and compared field by field:
+//! data that would read back different (a text the reader trims, `media_types` beside `provides`, `description_blocks` beside
+//! `description`, a character XML cannot carry) is REFUSED with a [`WriteError`] naming the field, never dropped. Not written:
+//! `Collection::errors` (a collection with errors is refused) and `Component::warnings` (they describe a reading, not data).
+//! The writer is separate from the reader and uses `quick-xml`.
+//!
 //! # What is not checked
 //! Checksums (`<checksum>`, `fs-sha256`) and signatures (`fs-signature`) are only READ as text, never verified. `UnlimitedMetainfo` (only with the Cargo feature `unlimited`, off by default) sets no size limit and is only for text that is already bounded. [`LimitedMetainfo`] (its `default()` keeps the limits for foreign data) with [`ReadLimits`]
 //! (for example [`ReadLimits::untrusted`]) refuses text over the byte limit and stops at the node limit. A file with a DOCTYPE is
@@ -46,6 +56,13 @@ mod spec;
 mod text;
 mod version_order;
 mod version_segments;
+mod writer;
+mod writer_check;
+mod writer_component;
+mod writer_escape;
+mod writer_out;
+mod writer_parts;
+mod writer_words;
 
 pub use component::{Collection, Component, ComponentKind, Icon, Image, Screenshot, Url};
 pub use error::{ComponentError, ReadError};
@@ -64,3 +81,4 @@ pub use release::{Artifact, Checksum, Release, Size};
 pub use spec::{SpecError, node, spec};
 pub use text::{Custom, Translated, flat_text};
 pub use version_order::{VersionOrder, VersionOrderError};
+pub use writer::{WriteError, write_collection, write_component};

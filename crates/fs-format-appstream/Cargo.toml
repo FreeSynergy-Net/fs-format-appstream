@@ -1,6 +1,6 @@
 [package]
 name = "fs-format-appstream"
-description = "FreeSynergy: AppStream XML read into typed data (collection and single metainfo) behind the port `Metainfo`"
+description = "FreeSynergy: AppStream XML read into typed data (collection and single metainfo) behind the port `Metainfo`, and written back byte-stable"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
@@ -13,6 +13,8 @@ categories = ["parser-implementations"]
 
 [dependencies]
 roxmltree = "0.21"
+# Only the writer (src/writer*.rs) uses it; no default features.
+quick-xml = { version = "0.43", default-features = false }
 fs-kernel-formats = { version = "0.9", registry = "freesynergy" }
 fs-kernel-types = { version = "0.2.6", registry = "freesynergy" }
 serde = { version = "1", features = ["derive"] }

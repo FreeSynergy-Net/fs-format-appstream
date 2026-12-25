@@ -6,9 +6,11 @@ use std::str::FromStr;
 
 use roxmltree::{Document, Node, ParsingOptions};
 
+#[cfg(feature = "unlimited")]
+use crate::Metainfo;
 use crate::{
-    Collection, Compare, Component, ComponentError, ComponentKind, Custom, Metainfo, ReadError,
-    ReadLimits, Relation, RelationItem, RelationKind, Translated, Url, reader_extra as extra,
+    Collection, Compare, Component, ComponentError, ComponentKind, Custom, ReadError, ReadLimits,
+    Relation, RelationItem, RelationKind, Translated, Url, reader_extra as extra,
     reader_release as parts, text::squeeze,
 };
 
