@@ -46,7 +46,8 @@ fn artifact(a: Node, max_depth: u32, warnings: &mut Vec<String>) -> Artifact {
         .map(|n| {
             Checksum::new(
                 n.attribute("type").unwrap_or_default(),
-                n.text().unwrap_or_default().trim(),
+                // As written: a hash with a space or a line break around it reaches the consumer's check unchanged.
+                n.text().unwrap_or_default(),
             )
         })
         .collect();

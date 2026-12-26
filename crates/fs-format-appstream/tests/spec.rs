@@ -1,7 +1,7 @@
 //! The declaration shipped with the package is valid, is what the code claims, and hangs under a family of the graph.
 
+use fs_core_format::Capability;
 use fs_format_appstream::{node, spec};
-use fs_kernel_formats::Capability;
 
 #[test]
 fn the_shipped_declaration_reads_and_has_no_fault() {

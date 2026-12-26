@@ -4,8 +4,8 @@
 //! own signed package; Rust does not repeat it). The file is `data/format.toml`, compiled in; a file that does not parse is an error the
 //! tests turn red, never a half-filled declaration.
 
-use fs_kernel_formats::{Ending, FamilyKey, FormatNode, FormatSpec, KindKey, NodeKey, Openness};
-use fs_kernel_types::{CheckedName, MediaType};
+use fs_core_format::{Ending, FamilyKey, FormatNode, FormatSpec, KindKey, NodeKey, Openness};
+use fs_core_value::{CheckedName, MediaType};
 use serde::Deserialize;
 
 const DATA: &str = include_str!("../data/format.toml");
@@ -129,7 +129,7 @@ pub fn node() -> Result<FormatNode, SpecError> {
 }
 
 fn media(text: &str) -> Result<MediaType, SpecError> {
-    MediaType::new(text).ok_or_else(|| SpecError::BadWord {
+    MediaType::parse(text).map_err(|_| SpecError::BadWord {
         what: "media_types",
         word: text.to_owned(),
     })

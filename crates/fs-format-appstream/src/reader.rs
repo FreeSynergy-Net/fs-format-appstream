@@ -38,6 +38,14 @@ impl Metainfo for UnlimitedMetainfo {
 }
 
 /// Parses with the limits: too many bytes are refused before parsing; too many nodes stop the parser; a DOCTYPE is refused.
+/// A whole number written with digits only: no sign (`+5`), no space, no separator.
+fn digits_only(text: &str) -> Option<u64> {
+    if text.is_empty() || !text.bytes().all(|b| b.is_ascii_digit()) {
+        return None;
+    }
+    text.parse().ok()
+}
+
 fn parse<'a>(xml: &'a str, limits: &ReadLimits) -> Result<Document<'a>, ReadError> {
     if let Some(max) = limits.max_bytes
         && xml.len() > max
@@ -68,8 +76,8 @@ pub(crate) fn read_collection(xml: &str, limits: &ReadLimits) -> Result<Collecti
             "version" => out.version = Some(value.to_owned()),
             "origin" => out.origin = Some(value.to_owned()),
             // A number that cannot be read is kept as written, never turned into "absent".
-            "fs-serial" if value.parse::<u64>().is_ok() => out.fs_serial = value.parse().ok(),
-            "fs-expires" if value.parse::<u64>().is_ok() => out.fs_expires = value.parse().ok(),
+            "fs-serial" if digits_only(value).is_some() => out.fs_serial = digits_only(value),
+            "fs-expires" if digits_only(value).is_some() => out.fs_expires = digits_only(value),
             _ => out
                 .other_attributes
                 .push((name.to_owned(), value.to_owned())),
