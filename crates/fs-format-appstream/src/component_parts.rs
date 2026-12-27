@@ -3,6 +3,34 @@
 use crate::Translated;
 use crate::extra_content::Foreign;
 
+/// `<replaces><id fs-below="2.0" fs-kind="app">old-id</id></replaces>`: one component this one replaces. The attributes are held as written; what
+/// they mean (a version bound, the kind of the old package) is for the consumer to check.
+#[derive(Debug, Clone, PartialEq, Eq)]
+#[non_exhaustive]
+pub struct Replaced {
+    /// The id of the old component (trimmed, not empty).
+    pub id: String,
+    /// `fs-below`: the first version that is NOT replaced; `None` when absent.
+    pub below: Option<String>,
+    /// `fs-kind`: what the old component was (`app`, `module`, `data`), as written; `None` when absent.
+    pub kind: Option<String>,
+    /// Attributes of `<id>` besides `fs-below` and `fs-kind`, as written.
+    pub other_attributes: Vec<(String, String)>,
+}
+
+impl Replaced {
+    /// A row for this id and nothing else.
+    #[must_use]
+    pub fn new(id: impl Into<String>) -> Self {
+        Self {
+            id: id.into(),
+            below: None,
+            kind: None,
+            other_attributes: Vec::new(),
+        }
+    }
+}
+
 /// `<url type="homepage">https://...</url>`.
 #[derive(Debug, Clone, PartialEq, Eq)]
 #[non_exhaustive]

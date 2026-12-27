@@ -7,7 +7,7 @@ use crate::writer::WriteError;
 use crate::writer_out::{Out, Tag};
 use crate::writer_parts as parts;
 use crate::writer_words as words;
-use crate::{Component, Custom, Relation, Translated};
+use crate::{Component, Custom, Relation, Replaced, Translated};
 
 /// Writes `component`. `media_types` is not written on its own: it is the media type part of `provides`, and the check after
 /// writing refuses a component where the two disagree.
@@ -156,16 +156,20 @@ fn provides(out: &mut Out, provided: &[Provided]) -> Result<(), WriteError> {
 /// `<replaces><id>...</id></replaces>`, nothing when there is none. Several `<replaces>` blocks of a file are read as one list and written as ONE
 /// block; a `<replaces>` block without an `<id>` is not kept. An empty id is refused. A claim to replace is catalog DATA: nothing here (nor in a
 /// consumer) may act on it without the checks of the publisher of the replaced component.
-fn replaces(out: &mut Out, replaced: &[String]) -> Result<(), WriteError> {
+fn replaces(out: &mut Out, replaced: &[Replaced]) -> Result<(), WriteError> {
     if replaced.is_empty() {
         return Ok(());
     }
-    if replaced.iter().any(|id| id.trim().is_empty()) {
+    if replaced.iter().any(|row| row.id.trim().is_empty()) {
         return Err(WriteError::new("a `replaces` id is empty".to_owned()));
     }
     out.start(&Tag::new("replaces"))?;
-    for id in replaced {
-        out.text(&Tag::new("id"), id)?;
+    for row in replaced {
+        let tag = Tag::new("id")
+            .optional("fs-below", row.below.as_deref())
+            .optional("fs-kind", row.kind.as_deref())
+            .others(&row.other_attributes);
+        out.text(&tag, &row.id)?;
     }
     out.end("replaces")
 }

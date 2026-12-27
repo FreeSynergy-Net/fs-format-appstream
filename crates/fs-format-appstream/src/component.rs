@@ -5,7 +5,9 @@
 
 use crate::extra::{Bundle, Developer, Keyword, Launchable, Provided};
 use crate::extra_content::{ContentRating, Described, Foreign, Language};
-use crate::{Custom, Icon, Relation, Release, Screenshot, Translated, Url, error::ComponentError};
+use crate::{
+    Custom, Icon, Relation, Release, Replaced, Screenshot, Translated, Url, error::ComponentError,
+};
 
 /// A collection (`<components>`): the root attributes, the components that could be read and the ones that could not.
 #[derive(Debug, Clone, PartialEq, Eq, Default)]
@@ -102,8 +104,8 @@ pub struct Component {
     pub media_types: Vec<String>,
     /// `<extends>` ids.
     pub extends: Vec<String>,
-    /// `<replaces><id>` values: the components this one replaces, in file order.
-    pub replaces: Vec<String>,
+    /// `<replaces><id>` rows: the components this one replaces, in file order.
+    pub replaces: Vec<Replaced>,
     /// `requires`, `recommends` and `supports` blocks.
     pub relations: Vec<Relation>,
     /// `<custom>` values (also our `fs:` ones), several per key allowed.

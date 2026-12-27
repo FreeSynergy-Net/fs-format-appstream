@@ -209,14 +209,18 @@ fn component(c: Node, limits: &ReadLimits) -> Result<Component, String> {
         .collect();
     out.replaces = kids(c, "replaces")
         .flat_map(|block| kids(block, "id"))
-        .map(|n| n.text().unwrap_or_default().trim().to_owned())
-        .filter(|id| {
-            let keep = !id.is_empty();
-            if !keep {
+        .filter_map(|n| {
+            let id = n.text().unwrap_or_default().trim().to_owned();
+            if id.is_empty() {
                 out.warnings
                     .push("<replaces> has an empty <id>: dropped".to_owned());
+                return None;
             }
-            keep
+            let mut row = crate::Replaced::new(id);
+            row.below = n.attribute("fs-below").map(str::to_owned);
+            row.kind = n.attribute("fs-kind").map(str::to_owned);
+            row.other_attributes = others(n, &["fs-below", "fs-kind"]);
+            Some(row)
         })
         .collect();
     out.relations = relations(c);

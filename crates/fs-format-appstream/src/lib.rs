@@ -66,7 +66,7 @@ mod writer_parts;
 mod writer_words;
 
 pub use component::{Collection, Component, ComponentKind};
-pub use component_parts::{Icon, Image, Screenshot, Url};
+pub use component_parts::{Icon, Image, Replaced, Screenshot, Url};
 pub use error::{ComponentError, ReadError};
 pub use extra::{
     Bundle, BundleKind, Developer, Keyword, Launchable, LaunchableKind, Provided, ProvidedKind,

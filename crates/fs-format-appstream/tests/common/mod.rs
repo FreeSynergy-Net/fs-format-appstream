@@ -6,7 +6,7 @@ use fs_format_appstream::{
     Artifact, Bundle, BundleKind, Checksum, Collection, Compare, Component, ComponentKind,
     ContentLevel, ContentRating, DescriptionBlock, Developer, Foreign, Icon, Image, Keyword,
     Language, Launchable, LaunchableKind, Provided, ProvidedKind, Relation, RelationItem,
-    RelationKind, Release, Screenshot, Size,
+    RelationKind, Release, Replaced, Screenshot, Size,
 };
 
 fn foreign(name: &str, attributes: &[(&str, &str)], text: &str, children: Vec<Foreign>) -> Foreign {
@@ -116,7 +116,10 @@ fn offers(c: &mut Component) {
     ];
     c.media_types = vec!["text/x-example".into()];
     c.extends = vec!["org.example.Base".into()];
-    c.replaces = vec!["org.example.Old".into(), "org.example.Older".into()];
+    let mut old = Replaced::new("org.example.Old");
+    old.below = Some("2.0".into());
+    old.kind = Some("app".into());
+    c.replaces = vec![old, Replaced::new("org.example.Older")];
     c.relations = relations();
     c.categories = vec!["Utility".into(), "Development".into()];
     c.keywords = vec![

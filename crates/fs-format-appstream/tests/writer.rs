@@ -150,9 +150,11 @@ fn the_elements_come_in_the_order_of_the_published_catalog() {
         );
     }
     assert!(written.contains("<replaces>"));
-    assert!(written.contains("<id>org.example.Old</id>"));
+    assert!(written.contains(r#"<id fs-below="2.0" fs-kind="app">org.example.Old</id>"#));
     let read = LimitedMetainfo::default().read_component(&written).unwrap();
-    assert_eq!(read.replaces, ["org.example.Old", "org.example.Older"]);
+    assert_eq!(read.replaces, common::rich().replaces);
+    assert_eq!(read.replaces[0].below.as_deref(), Some("2.0"));
+    assert_eq!(read.replaces[0].kind.as_deref(), Some("app"));
     assert!(read.foreign.iter().all(|part| part.name != "replaces"));
 }
 
@@ -160,7 +162,7 @@ fn the_elements_come_in_the_order_of_the_published_catalog() {
 #[test]
 fn an_empty_replaces_id_is_refused() {
     let mut component = common::rich();
-    component.replaces = vec![String::new()];
+    component.replaces = vec![fs_format_appstream::Replaced::new(String::new())];
     assert!(write_component(&component).is_err());
 }
 
@@ -169,7 +171,8 @@ fn an_empty_replaces_id_is_refused() {
 fn an_empty_replaces_id_in_a_file_is_dropped_with_a_warning() {
     let xml = "<component type=\"addon\"><id>org.example.A</id><name>A</name><summary>a</summary><replaces><id>  </id><id>org.example.Old</id></replaces></component>";
     let read = LimitedMetainfo::default().read_component(xml).unwrap();
-    assert_eq!(read.replaces, ["org.example.Old"]);
+    assert_eq!(read.replaces.len(), 1);
+    assert_eq!(read.replaces[0].id, "org.example.Old");
     assert!(read.warnings.iter().any(|w| w.contains("empty <id>")));
     assert!(write_component(&read).is_ok());
 }
