@@ -102,6 +102,8 @@ pub struct Component {
     pub media_types: Vec<String>,
     /// `<extends>` ids.
     pub extends: Vec<String>,
+    /// `<replaces><id>` values: the components this one replaces, in file order.
+    pub replaces: Vec<String>,
     /// `requires`, `recommends` and `supports` blocks.
     pub relations: Vec<Relation>,
     /// `<custom>` values (also our `fs:` ones), several per key allowed.
@@ -156,6 +158,7 @@ impl Component {
             releases: Vec::new(),
             media_types: Vec::new(),
             extends: Vec::new(),
+            replaces: Vec::new(),
             relations: Vec::new(),
             custom: Custom::new(),
             warnings: Vec::new(),

@@ -116,6 +116,7 @@ fn offers(c: &mut Component) {
     ];
     c.media_types = vec!["text/x-example".into()];
     c.extends = vec!["org.example.Base".into()];
+    c.replaces = vec!["org.example.Old".into(), "org.example.Older".into()];
     c.relations = relations();
     c.categories = vec!["Utility".into(), "Development".into()];
     c.keywords = vec![

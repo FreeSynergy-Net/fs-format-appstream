@@ -40,15 +40,17 @@ pub(crate) fn component(out: &mut Out, component: &Component) -> Result<(), Writ
     }
     list(out, "categories", "category", &component.categories)?;
     keywords(out, &component.keywords)?;
-    parts::screenshots(out, &component.screenshots)?;
-    parts::releases(out, &component.releases)?;
+    // the order of the published catalog: provides, replaces, requires (and the other relations), screenshots, releases
     provides(out, &component.provides)?;
     for extended in &component.extends {
         out.text(&Tag::new("extends"), extended)?;
     }
+    replaces(out, &component.replaces)?;
     for relation in &component.relations {
         write_relation(out, relation)?;
     }
+    parts::screenshots(out, &component.screenshots)?;
+    parts::releases(out, &component.releases)?;
     for rating in &component.content_ratings {
         parts::content_rating(out, rating)?;
     }
@@ -149,6 +151,17 @@ fn provides(out: &mut Out, provided: &[Provided]) -> Result<(), WriteError> {
         out.text(&Tag::new(name).others(&item.attributes), &item.value)?;
     }
     out.end("provides")
+}
+
+fn replaces(out: &mut Out, replaced: &[String]) -> Result<(), WriteError> {
+    if replaced.is_empty() {
+        return Ok(());
+    }
+    out.start(&Tag::new("replaces"))?;
+    for id in replaced {
+        out.text(&Tag::new("id"), id)?;
+    }
+    out.end("replaces")
 }
 
 fn write_relation(out: &mut Out, relation: &Relation) -> Result<(), WriteError> {

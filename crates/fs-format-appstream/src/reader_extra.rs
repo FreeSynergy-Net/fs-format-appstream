@@ -26,6 +26,7 @@ pub(crate) const KNOWN: &[&str] = &[
     "releases",
     "provides",
     "extends",
+    "replaces",
     "requires",
     "recommends",
     "supports",

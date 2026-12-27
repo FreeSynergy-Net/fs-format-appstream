@@ -207,6 +207,11 @@ fn component(c: Node, limits: &ReadLimits) -> Result<Component, String> {
         .filter_map(|n| n.text())
         .map(|t| t.trim().to_owned())
         .collect();
+    out.replaces = kids(c, "replaces")
+        .flat_map(|block| kids(block, "id"))
+        .filter_map(|n| n.text())
+        .map(|t| t.trim().to_owned())
+        .collect();
     out.relations = relations(c);
     out.custom = custom(c, &mut out.warnings);
     out.developer = extra::developer(c);

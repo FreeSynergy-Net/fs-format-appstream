@@ -121,3 +121,37 @@ fn a_reader_warning_is_not_data_and_what_caused_it_is_written_back() {
     let single = write_component(&component).unwrap();
     assert_eq!(single, write_component(&common::rich()).unwrap());
 }
+
+/// The element order of the published catalog: `provides`, `replaces`, `requires`, `screenshots`, `releases`, `custom`; `replaces` is a typed list and
+/// reads back.
+#[test]
+fn the_elements_come_in_the_order_of_the_published_catalog() {
+    let written = write_component(&common::rich()).unwrap();
+    let place = |tag: &str| {
+        written
+            .find(&format!("<{tag}>"))
+            .or_else(|| written.find(&format!("<{tag} ")))
+            .unwrap_or_else(|| panic!("no <{tag}> in {written}"))
+    };
+    let order = [
+        "provides",
+        "replaces",
+        "requires",
+        "screenshots",
+        "releases",
+        "custom",
+    ];
+    for pair in order.windows(2) {
+        assert!(
+            place(pair[0]) < place(pair[1]),
+            "<{}> must come before <{}>",
+            pair[0],
+            pair[1]
+        );
+    }
+    assert!(written.contains("<replaces>"));
+    assert!(written.contains("<id>org.example.Old</id>"));
+    let read = LimitedMetainfo::default().read_component(&written).unwrap();
+    assert_eq!(read.replaces, ["org.example.Old", "org.example.Older"]);
+    assert!(read.foreign.iter().all(|part| part.name != "replaces"));
+}
