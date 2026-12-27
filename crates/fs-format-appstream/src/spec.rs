@@ -4,8 +4,8 @@
 //! own signed package; Rust does not repeat it). The file is `data/format.toml`, compiled in; a file that does not parse is an error the
 //! tests turn red, never a half-filled declaration.
 
-use fs_core_format::{Ending, FamilyKey, FormatNode, FormatSpec, KindKey, NodeKey, Openness};
-use fs_core_value::{CheckedName, MediaType};
+use fs_core_format::{Ending, FamilyKey, FormatNode, FormatSpec, NodeKey, Openness};
+use fs_core_value::{CheckedName, KindKey, MediaType};
 use serde::Deserialize;
 
 const DATA: &str = include_str!("../data/format.toml");

@@ -16,7 +16,7 @@ roxmltree = "0.21"
 # Only the writer (src/writer*.rs) uses it; no default features.
 quick-xml = { version = "0.43", default-features = false }
 fs-core-format = { version = "0.1.0", registry = "freesynergy" }
-fs-core-value = { version = "0.1.0", registry = "freesynergy" }
+fs-core-value = { version = "0.3.0", registry = "freesynergy" }
 serde = { version = "1", features = ["derive"] }
 toml = { version = "1", default-features = false, features = ["parse", "serde"] }
 
