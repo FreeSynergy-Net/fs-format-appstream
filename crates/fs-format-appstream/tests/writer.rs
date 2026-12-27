@@ -163,3 +163,13 @@ fn an_empty_replaces_id_is_refused() {
     component.replaces = vec![String::new()];
     assert!(write_component(&component).is_err());
 }
+
+/// An empty `<id>` inside `<replaces>` is dropped on read with a warning, so what is read can always be written.
+#[test]
+fn an_empty_replaces_id_in_a_file_is_dropped_with_a_warning() {
+    let xml = "<component type=\"addon\"><id>org.example.A</id><name>A</name><summary>a</summary><replaces><id>  </id><id>org.example.Old</id></replaces></component>";
+    let read = LimitedMetainfo::default().read_component(xml).unwrap();
+    assert_eq!(read.replaces, ["org.example.Old"]);
+    assert!(read.warnings.iter().any(|w| w.contains("empty <id>")));
+    assert!(write_component(&read).is_ok());
+}

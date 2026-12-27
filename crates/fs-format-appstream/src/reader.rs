@@ -209,8 +209,15 @@ fn component(c: Node, limits: &ReadLimits) -> Result<Component, String> {
         .collect();
     out.replaces = kids(c, "replaces")
         .flat_map(|block| kids(block, "id"))
-        .filter_map(|n| n.text())
-        .map(|t| t.trim().to_owned())
+        .map(|n| n.text().unwrap_or_default().trim().to_owned())
+        .filter(|id| {
+            let keep = !id.is_empty();
+            if !keep {
+                out.warnings
+                    .push("<replaces> has an empty <id>: dropped".to_owned());
+            }
+            keep
+        })
         .collect();
     out.relations = relations(c);
     out.custom = custom(c, &mut out.warnings);
