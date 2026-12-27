@@ -155,3 +155,11 @@ fn the_elements_come_in_the_order_of_the_published_catalog() {
     assert_eq!(read.replaces, ["org.example.Old", "org.example.Older"]);
     assert!(read.foreign.iter().all(|part| part.name != "replaces"));
 }
+
+/// An empty `replaces` id is refused by the writer, never written as an empty element.
+#[test]
+fn an_empty_replaces_id_is_refused() {
+    let mut component = common::rich();
+    component.replaces = vec![String::new()];
+    assert!(write_component(&component).is_err());
+}

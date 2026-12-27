@@ -153,9 +153,15 @@ fn provides(out: &mut Out, provided: &[Provided]) -> Result<(), WriteError> {
     out.end("provides")
 }
 
+/// `<replaces><id>...</id></replaces>`, nothing when there is none. Several `<replaces>` blocks of a file are read as one list and written as ONE
+/// block; a `<replaces>` block without an `<id>` is not kept. An empty id is refused. A claim to replace is catalog DATA: nothing here (nor in a
+/// consumer) may act on it without the checks of the publisher of the replaced component.
 fn replaces(out: &mut Out, replaced: &[String]) -> Result<(), WriteError> {
     if replaced.is_empty() {
         return Ok(());
+    }
+    if replaced.iter().any(|id| id.trim().is_empty()) {
+        return Err(WriteError::new("a `replaces` id is empty".to_owned()));
     }
     out.start(&Tag::new("replaces"))?;
     for id in replaced {
