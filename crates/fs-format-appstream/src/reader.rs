@@ -207,22 +207,7 @@ fn component(c: Node, limits: &ReadLimits) -> Result<Component, String> {
         .filter_map(|n| n.text())
         .map(|t| t.trim().to_owned())
         .collect();
-    out.replaces = kids(c, "replaces")
-        .flat_map(|block| kids(block, "id"))
-        .filter_map(|n| {
-            let id = n.text().unwrap_or_default().trim().to_owned();
-            if id.is_empty() {
-                out.warnings
-                    .push("<replaces> has an empty <id>: dropped".to_owned());
-                return None;
-            }
-            let mut row = crate::Replaced::new(id);
-            row.below = n.attribute("fs-below").map(str::to_owned);
-            row.kind = n.attribute("fs-kind").map(str::to_owned);
-            row.other_attributes = others(n, &["fs-below", "fs-kind"]);
-            Some(row)
-        })
-        .collect();
+    out.replaces = extra::replaces(c, &mut out.warnings);
     out.relations = relations(c);
     out.custom = custom(c, &mut out.warnings);
     out.developer = extra::developer(c);

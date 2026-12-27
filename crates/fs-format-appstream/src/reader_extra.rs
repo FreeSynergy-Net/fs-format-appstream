@@ -255,3 +255,38 @@ fn keep(n: Node, depth_left: u32, warnings: &mut Vec<String>) -> Foreign {
     }
     f
 }
+
+/// The `<replaces><id>` rows of a component, in file order. What is not kept is named in `warnings`: a child that is not `<id>`, an attribute of
+/// `<replaces>`, an empty id. The attributes of an `<id>` are kept (`fs-below`, `fs-kind`, the others in `other_attributes`).
+pub(crate) fn replaces(c: Node, warnings: &mut Vec<String>) -> Vec<crate::Replaced> {
+    let mut rows = Vec::new();
+    for block in kids(c, "replaces") {
+        for child in block.children().filter(Node::is_element) {
+            if child.tag_name().name() != "id" {
+                warnings.push(format!(
+                    "<replaces> child <{}> is not kept (only <id> is)",
+                    child.tag_name().name()
+                ));
+            }
+        }
+        for attribute in block.attributes() {
+            warnings.push(format!(
+                "<replaces> attribute `{}` is not kept",
+                attribute.name()
+            ));
+        }
+        for n in kids(block, "id") {
+            let id = n.text().unwrap_or_default().trim().to_owned();
+            if id.is_empty() {
+                warnings.push("<replaces> has an empty <id>: dropped".to_owned());
+                continue;
+            }
+            let mut row = crate::Replaced::new(id);
+            row.below = n.attribute("fs-below").map(str::to_owned);
+            row.kind = n.attribute("fs-kind").map(str::to_owned);
+            row.other_attributes = others(n, &["fs-below", "fs-kind"]);
+            rows.push(row);
+        }
+    }
+    rows
+}

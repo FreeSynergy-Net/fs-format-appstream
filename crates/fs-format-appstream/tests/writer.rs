@@ -176,3 +176,19 @@ fn an_empty_replaces_id_in_a_file_is_dropped_with_a_warning() {
     assert!(read.warnings.iter().any(|w| w.contains("empty <id>")));
     assert!(write_component(&read).is_ok());
 }
+
+/// What the typed `replaces` does not hold is named, never dropped silently: a child that is not `<id>` and an attribute of `<replaces>` give a warning;
+/// an attribute of an `<id>` is kept in `other_attributes`.
+#[test]
+fn what_replaces_does_not_keep_is_named_in_a_warning() {
+    let xml = "<component type=\"addon\"><id>org.example.A</id><name>A</name><summary>a</summary><replaces note=\"x\"><other>y</other><id note=\"z\">org.example.Old</id></replaces></component>";
+    let read = LimitedMetainfo::default().read_component(xml).unwrap();
+    assert_eq!(read.replaces.len(), 1);
+    assert_eq!(
+        read.replaces[0].other_attributes,
+        [("note".to_owned(), "z".to_owned())]
+    );
+    let said = |part: &str| read.warnings.iter().any(|w| w.contains(part));
+    assert!(said("child <other>"), "{:?}", read.warnings);
+    assert!(said("attribute `note`"), "{:?}", read.warnings);
+}
