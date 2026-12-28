@@ -2,7 +2,7 @@
 
 Version = tag (number scheme 0.N.x: appending = x, a break = N). No tag is set by the work branch.
 
-## Unreleased
+## 0.1.0
 
 - Changed (AI-written, Claude Sonnet 5.5): the requirement on `fs-core-value` is `0.4.0` (registry 0.4.0, main d17fbc62); no source change.
 - Changed (AI-written, Claude Sonnet 5.5; BEHAVIOUR, breaking): the writer puts the elements of a component in the order of the published catalog: `provides`, `extends`, `replaces`, the relation blocks (`requires`, ...), `screenshots`, `releases`, then the rest (before: `screenshots`, `releases`, `provides`, `extends`, relations). The reader does not care about order. Added: `Component::replaces: Vec<Replaced>` (one row per `<replaces><id fs-below=".." fs-kind="..">old-id</id>`: `id`, `below`, `kind` and the other attributes as written, never checked here; read, written back, checked by the read-back); `<replaces>` is no longer kept as a foreign part: several `<replaces>` blocks are read as one list and written as one block, a block without an `<id>` child is not kept; a child of `<replaces>` that is not `<id>` and an attribute of `<replaces>` are dropped WITH a reader warning, never silently (the attributes of an `<id>` are kept in `other_attributes`), an empty id is refused by the writer. Replacing is a claim in catalog data: a consumer must honour it only for the same publisher. The fixtures of the consumers that hold written bytes change in the same wave.
@@ -18,7 +18,7 @@ Version = tag (number scheme 0.N.x: appending = x, a break = N). No tag is set b
 - Changed (security; review must M1): the DEFAULT is bounded: `ReadLimits::default()` is `ReadLimits::untrusted()`, `LimitedMetainfo::default()` keeps them, and the reader without limits is only by NAME: `ReadLimits::unlimited()` and the reader `UnlimitedMetainfo` (it was `RoxmltreeMetainfo`, renamed so that nobody gets it by default). Row `the_default_is_bounded_and_the_unbounded_reader_has_a_name`.
 - Added (tests): no-panic rows on bounded hostile input: every cut of the three real catalog files (every char boundary of the first 4,000 bytes, then every 97th), nesting of 5,000 levels, a 100,000-character attribute, empty and odd documents, with and without the read limits.
 
-## 0.1.1
+## fs-lib-appstream 0.1.1 (history of the old name)
 
 ### English
 
@@ -27,7 +27,7 @@ Version = tag (number scheme 0.N.x: appending = x, a break = N). No tag is set b
 - Tests: two real catalog excerpts (3 components of Flathub, 3 of a Fedora installation) with a check that no element name is lost and that the counts of typed values equal the counts in the text; hostile text (entity bomb, external entity, over-size, too many nodes, deep nesting).
 - Doc: the crate docs state what is read and what is not.
 
-## 0.1.0
+## fs-lib-appstream 0.1.0 (history of the old name)
 
 ### English
 
