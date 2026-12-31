@@ -17,4 +17,3 @@ Thumbs.db
 *.swp
 # local secrets (crates.io token etc. live in ~/.cargo, never here)
 .env
-/Cargo.lock

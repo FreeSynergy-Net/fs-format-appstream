@@ -2,6 +2,10 @@
 
 Version = tag (number scheme 0.N.x: appending = x, a break = N). No tag is set by the work branch.
 
+## 0.1.1
+
+- Changed (AI-assisted by Claude Sonnet 5.5): `Cargo.lock` is tracked (the line `/Cargo.lock` leaves `.gitignore`); the library release runs `cargo package --locked` and needs the lock at the tag commit. The tag v0.1.0 exists, its release failed because no lock was tracked, and it was never published; this version is the first release of the crate.
+
 ## 0.1.0
 
 - Changed (AI-written, Claude Sonnet 5.5): the requirement on `fs-core-value` is `0.4.0` (registry 0.4.0, main d17fbc62); no source change.

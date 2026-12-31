@@ -27,4 +27,3 @@ jobs:
         uses: FreeSynergy-Net/fs-tool-release/actions/semver-baseline@1a339a29c542b340e8006282a612d64a2d223e69
         with:
           package: fs-format-appstream
-          version: "0.1.0"
